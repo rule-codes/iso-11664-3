@@ -15,13 +15,15 @@ let package = Package(
         .library(name: "ISO 11664-3", targets: ["ISO 11664-3"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/iso-11664", branch: "main")
+        .package(url: "https://github.com/rule-codes/iso-11664", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-11664-1", branch: "main"),
     ],
     targets: [
         .target(
             name: "ISO 11664-3",
             dependencies: [
-                .product(name: "ISO 11664", package: "iso-11664")
+                .product(name: "ISO 11664", package: "iso-11664"),
+                .product(name: "ISO 11664-1", package: "iso-11664-1"),
             ]
         ),
         .testTarget(
